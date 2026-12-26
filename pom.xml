@@ -49,6 +49,7 @@
 		<module>tencent-oss-spring-boot-starter</module>
 		<module>tencent-tms-spring-boot-starter</module>
 		<module>aliyun-oss-spring-boot-starter</module>
+		<module>huawei-oss-spring-boot-starter</module>
 	</modules>
 	
 	<dependencyManagement>

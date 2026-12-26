@@ -82,8 +82,8 @@ public class AKSKSigner
 		// requests, the payload is an empty string ("").
 		String payloadHash = buildPayloadHash(request);
 		// Step 7: Combine elements to create canonical request
-		String canonicalRequest = buildCanonicalRequest(request.getHttpMethod().name(), canonicalUri, canonicalQueryString,
-		        canonicalHeaders, signedHeaderNames, payloadHash);
+		String canonicalRequest = buildCanonicalRequest(request.getHttpMethod()
+		        .name(), canonicalUri, canonicalQueryString, canonicalHeaders, signedHeaderNames, payloadHash);
 		String canonicalRequestHash = hasher.hashHexString(canonicalRequest.getBytes(StandardCharsets.UTF_8));
 		// ************* TASK 2: CREATE THE STRING TO SIGN*************
 		// Match the algorithm to the hashing algorithm you use, either SHA-1 or SHA-256
@@ -97,8 +97,12 @@ public class AKSKSigner
 		// The signing information can be either in a query string value or in
 		// a header named Authorization. This code shows how to use a header.
 		// Create authorization header and add to request headers
-		String authorization = String.format(Locale.US, "%s Access=%s, SignedHeaders=%s, Signature=%s", algorithm,
-		        credentials.getAccessKey(), signedHeaderNames, signature);
+		String authorization = String.format(Locale.US,
+		        "%s Access=%s, SignedHeaders=%s, Signature=%s",
+		        algorithm,
+		        credentials.getAccessKey(),
+		        signedHeaderNames,
+		        signature);
 		authenticationHeaders.put(HeaderConstants.AUTHORIZATION, authorization);
 		return authenticationHeaders;
 	}
