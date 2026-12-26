@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -21,6 +22,7 @@ import com.mizhousoft.cloudsdk.oss.OSSClient;
  * @version
  */
 @Configuration
+@ConditionalOnProperty(prefix = "aliyun.oss", name = "list[0].access-key")
 public class AliyunOSSConfiguration
 {
 	@Autowired
